@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이찬 - 오답 피드백</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    background: #f0f2f5;
+    color: #1f2937;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    background: #1a2744;
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .header .academy { font-size: 16px; opacity: 0.7; letter-spacing: 2px; margin-bottom: 14px; }
+  .header .student { font-size: 40px; font-weight: 800; letter-spacing: 1px; }
+  .header .student span { font-size: 22px; font-weight: 500; opacity: 0.85; margin-left: 8px; }
+  .header .date { font-size: 15px; opacity: 0.6; margin-top: 12px; }
+
+  /* ===== Container ===== */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+
+  /* ===== Section title ===== */
+  .section-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: #1a2744;
+    margin: 56px 0 8px;
+    letter-spacing: -1px;
+  }
+  .section-sub { font-size: 17px; color: #6b7280; margin-bottom: 28px; font-weight: 600; }
+
+  /* ===== Card ===== */
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(26,39,68,0.07);
+    padding: 30px 28px;
+    margin-bottom: 26px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: #2f5fe0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .q-prompt { font-size: 19px; font-weight: 700; color: #1f2937; margin-bottom: 18px; }
+
+  .verb-box {
+    background: #1a2744;
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+  }
+  .verb-box .arrow { opacity: 0.55; margin-right: 12px; font-weight: 600; }
+  .verb-box.ko-prompt { font-size: 19px; font-weight: 700; letter-spacing: 0; line-height: 1.6; }
+
+  .ko-sm { display: inline-block; color: #4b5563; font-size: 14.5px; line-height: 1.7; margin-top: 4px; }
+
+  .given-box {
+    background: #1a2744;
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .given-box .given-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+  .ul { text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+
+  .subbox {
+    background: #f7f8fa;
+    border: 1px solid #e6e8ec;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+  }
+  .subbox .subitem { padding: 6px 0; font-size: 15.5px; line-height: 1.6; }
+  .subbox .subitem .cir { font-weight: 700; color: #2f5fe0; margin-right: 6px; }
+  .blank { display: inline-block; min-width: 42px; text-align: center; background: #eef2fd; color: #2f5fe0; font-weight: 700; border-radius: 5px; padding: 1px 9px; margin: 0 3px; }
+  .note-line { font-size: 13px; color: #9ca3af; margin-top: 6px; }
+
+  .choices { list-style: none; }
+  .choices li {
+    background: #f7f8fa;
+    border: 1px solid #e6e8ec;
+    border-radius: 10px;
+    padding: 13px 18px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .choices li .num {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background: #e3e7ee;
+    color: #4b5563;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 12px;
+  }
+
+  /* ===== Concept hint ===== */
+  .hint {
+    background: #fff8e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 22px;
+    font-size: 15.5px;
+    color: #5d4d20;
+    line-height: 1.75;
+  }
+  .hint .hint-label { font-weight: 800; display: block; margin-bottom: 6px; color: #8a6d1a; }
+  .hint .q { color: #1a2744; font-weight: 700; }
+
+  /* ===== Toggle (details) ===== */
+  details {
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e6e8ec;
+  }
+  details summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a2744;
+    background: #f3f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary .chev { transition: transform 0.2s ease; font-size: 14px; opacity: 0.5; }
+  details[open] summary .chev { transform: rotate(180deg); }
+  details .body { padding: 20px; font-size: 15.5px; line-height: 1.8; }
+
+  .explain-block + .explain-block { margin-top: 16px; }
+  .explain-h { font-weight: 800; color: #1a2744; margin-bottom: 4px; }
+  .grp-list { list-style: none; margin: 10px 0 14px; }
+  .grp-list li { padding: 6px 0 6px 0; border-bottom: 1px dashed #e6e8ec; }
+  .grp-list li:last-child { border-bottom: none; }
+  .grp-list .tag { font-weight: 700; color: #2f5fe0; }
+
+  .ex {
+    background: #f7f8fa;
+    border-left: 3px solid #2f5fe0;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .ex .en { font-weight: 600; color: #1f2937; }
+  .ex .ko { color: #6b7280; font-size: 14.5px; margin-top: 3px; }
+  .quote { background: #eef2fd; color: #1a2744; font-weight: 700; padding: 1px 7px; border-radius: 5px; }
+
+  .answer-reveal { background: #e9f7ef; }
+  .answer-reveal summary { background: #d8f0e3; color: #1d7a47; }
+  .answer-reveal .body { font-size: 18px; font-weight: 700; color: #1d7a47; }
+  .answer-reveal .body .small { display: block; font-size: 15px; font-weight: 500; color: #2f7d54; margin-top: 4px; }
+
+  @media (max-width: 520px) {
+    .header .student { font-size: 32px; }
+    .section-title { font-size: 40px; }
+    .verb-box { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="academy">정선생영어교실</div>
+    <div class="student">이찬 <span>오답 피드백</span></div>
+    <div class="date">2026.06.18</div>
+  </div>
+
+  <div class="container">
+
+    <h2 class="section-title">Drill</h2>
+    <div class="section-sub">동명사 / to부정사 동사</div>
+
+    <!-- ============ Q3 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.3</span>
+      <div class="q-prompt">다음의 동사가 어떤 형태를 목적어로 취하는지를 고르시오.</div>
+
+      <div class="verb-box"><span class="arrow">&gt;&gt;&gt;</span>forget</div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>동명사</li>
+        <li><span class="num">2</span>to부정사</li>
+        <li><span class="num">3</span>둘다 가능하지만 의미가 다르다.</li>
+        <li><span class="num">4</span>둘다 가능하고 의미가 같다.</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        <span class="q">"forget"</span>은 뒤에 -ing가 오느냐 to부정사가 오느냐에 따라 가리키는 '때'가 달라지는 동사예요.
+        <span class="q">"I forgot meeting him."</span> 과 <span class="q">"I forgot to meet him."</span> 을 각각 우리말로 바꿔 보고, 두 문장이 같은 상황을 말하는지 비교해 보세요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 먼저 큰 그림부터</div>
+            동사가 목적어로 무엇을 받는지는 동사마다 정해져 있어요. 크게 네 가지로 나뉘어요.
+            <ul class="grp-list">
+              <li><span class="tag">동명사(-ing)만</span> 받는 동사 — enjoy, finish, mind, avoid …</li>
+              <li><span class="tag">to부정사만</span> 받는 동사 — want, hope, decide, plan …</li>
+              <li><span class="tag">둘 다 + 의미 같음</span> — begin, start, like, love …</li>
+              <li><span class="tag">둘 다 + 의미 달라짐</span> — remember, forget, stop, try, regret …</li>
+            </ul>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">② "forget"의 자리</div>
+            <span class="quote">forget</span> 은 네 번째 그룹, 즉 <b>둘 다 쓸 수 있지만 뜻이 달라지는</b> 동사예요. 뒤에 무엇이 오느냐에 따라 가리키는 '때'가 바뀌어요.
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">③ 두 쓰임 비교</div>
+            <span class="quote">"forget + V-ing"</span> = (이미) ~했던 것을 잊다 → 과거에 한 일
+            <div class="ex">
+              <div class="en">I'll never forget <b>meeting</b> you.</div>
+              <div class="ko">너를 만났던 일을 결코 잊지 못할 거야.</div>
+            </div>
+            <span class="quote">"forget + to V"</span> = (앞으로) ~해야 할 것을 잊다 → 아직 안 한 일
+            <div class="ex">
+              <div class="en">Don't forget <b>to lock</b> the door.</div>
+              <div class="ko">문 잠그는 거 잊지 마.</div>
+            </div>
+            여기서 <span class="quote">"meeting"</span> 처럼 동사 뒤 목적어 자리에 온 -ing는 <b>동명사</b>예요. 이렇게 동명사를 쓸 때와 to부정사를 쓸 때 뜻이 완전히 달라지죠.
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ③ 둘다 가능하지만 의미가 다르다.
+          <span class="small">forget V-ing(했던 일) ↔ forget to V(할 일) — 뜻이 갈려요.</span>
+        </div>
+      </details>
+    </div>
+
+    <!-- ============ Q22 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.22</span>
+      <div class="q-prompt">다음의 동사가 어떤 형태를 목적어로 취하는지를 고르시오.</div>
+
+      <div class="verb-box"><span class="arrow">&gt;&gt;&gt;</span>begin</div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>동명사</li>
+        <li><span class="num">2</span>to부정사</li>
+        <li><span class="num">3</span>둘다 가능하지만 의미가 다르다.</li>
+        <li><span class="num">4</span>둘다 가능하고 의미가 같다.</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        <span class="q">"begin"</span>은 start, like, love와 같은 부류의 동사예요.
+        <span class="q">"It began raining."</span> 과 <span class="q">"It began to rain."</span> 을 떠올려 보고, 두 표현이 의미상 다른 느낌을 주는지 생각해 보세요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 네 그룹 다시 떠올리기</div>
+            앞 forget 문제에서 본 네 그룹 기억나죠? 동명사만 받는 동사, to부정사만 받는 동사, 둘 다 받는데 뜻이 같은 동사, 둘 다 받는데 뜻이 달라지는 동사로 나뉘었어요.
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">② "begin"의 자리</div>
+            <span class="quote">begin</span> 은 <b>둘 다 받고 의미가 같은</b> 그룹이에요. start, like, love, hate, continue 같은 동사들이 같은 부류죠.
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">③ 두 쓰임 비교</div>
+            <span class="quote">"begin + V-ing"</span> 와 <span class="quote">"begin + to V"</span> 는 의미 차이가 거의 없어요.
+            <div class="ex">
+              <div class="en">It began <b>raining</b>. = It began <b>to rain</b>.</div>
+              <div class="ko">비가 내리기 시작했다.</div>
+            </div>
+            <div class="ex">
+              <div class="en">She began <b>studying</b>. = She began <b>to study</b>.</div>
+              <div class="ko">그녀는 공부하기 시작했다.</div>
+            </div>
+            여기서 <span class="quote">"raining"</span>, <span class="quote">"studying"</span> 처럼 목적어 자리에 온 -ing가 <b>동명사</b>인데, to부정사로 바꿔 써도 뜻이 그대로 유지돼요.
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ④ 둘다 가능하고 의미가 같다.
+          <span class="small">begin V-ing = begin to V — 뜻 차이 없이 둘 다 OK.</span>
+        </div>
+      </details>
+    </div>
+
+    <h2 class="section-title">본 교재</h2>
+    <div class="section-sub">to부정사</div>
+
+    <!-- ============ Q24 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.24</span>
+      <div class="q-prompt">다음 우리말을 영어로 바르게 옮긴 것을 <u>모두</u> 고르면?</div>
+
+      <div class="verb-box ko-prompt">식사를 규칙적으로 하는 것은 너의 건강에 좋다.</div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>Have meals regularly is good for your health.</li>
+        <li><span class="num">2</span>It is good for your health have meals regularly.</li>
+        <li><span class="num">3</span>To have meals regularly is good for your health.</li>
+        <li><span class="num">4</span>It has meals regularly to be good for your health.</li>
+        <li><span class="num">5</span>It is good for your health to have meals regularly.</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        이 문장의 진짜 주어는 <span class="q">"식사를 규칙적으로 하는 것"</span> 이라는 한 덩어리예요.
+        그런데 동사 <span class="q">"have(하다)"</span> 는 그대로 주어가 될 수 없어요 — 명사 역할을 하도록 모양을 바꿔야 하죠.
+        또 주어가 길 때는, 그 자리를 잠깐 대신 채워 주는 짧은 단어를 앞에 두고 진짜 주어를 문장 뒤로 보내는 방법도 있어요. 이 두 가지를 떠올리며 보기를 살펴보세요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 진짜 주어부터 찾기</div>
+            우리말을 보면 <b>"식사를 규칙적으로 하는 것"</b> 한 덩어리가 "~은 좋다"의 주어예요. 그런데 동사 <span class="quote">have</span> 를 그대로 주어로 둘 수는 없어요. 동사는 혼자서 주어가 못 되거든요. 명사 역할을 하도록 바꿔 줘야 해요.
+            <ul class="grp-list">
+              <li><span class="tag">to부정사</span> — <span class="quote">"To have ~"</span> (~하는 것)</li>
+              <li><span class="tag">동명사</span> — <span class="quote">"Having ~"</span> (~하는 것)</li>
+            </ul>
+            이번 단원은 to부정사라서 <span class="quote">"To have ~"</span> 형태로 풀어요.
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">② to부정사가 주어일 때, 쓰는 법 두 가지</div>
+            <b>방법 A — to부정사구를 그대로 주어 자리에:</b>
+            <div class="ex">
+              <div class="en"><b>To have meals regularly</b> is good for your health.</div>
+              <div class="ko">식사를 규칙적으로 하는 것은 너의 건강에 좋다.</div>
+            </div>
+            <b>방법 B — 가주어 It을 앞에 두고, 진짜 주어인 to부정사구는 뒤로:</b>
+            <div class="ex">
+              <div class="en"><b>It</b> is good for your health <b>to have meals regularly</b>.</div>
+              <div class="ko">(It은 자리만 채우는 가주어, 진짜 주어는 "to have ~")</div>
+            </div>
+            이 두 모양이 바른 문장이에요.
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">③ 보기 하나씩 점검</div>
+            <ul class="grp-list">
+              <li><b>① Have meals regularly is good ~</b><br><span class="ko-sm">"Have"는 명령문(~해라)에 쓰는 동사 원형이라 주어가 될 수 없어요. <b>(X)</b></span></li>
+              <li><b>② It is good for your health have meals regularly.</b><br><span class="ko-sm">가주어 It은 썼는데 뒤에 <span class="quote">to</span> 가 빠졌어요. 진짜 주어는 "to have ~" 여야 해요. <b>(X)</b></span></li>
+              <li><b>③ To have meals regularly is good ~</b><br><span class="ko-sm">to부정사구가 그대로 주어 → 방법 A. <b>(O)</b></span></li>
+              <li><b>④ It has meals regularly to be good ~</b><br><span class="ko-sm">"It has meals(그것이 식사를 한다)"가 되어 뜻이 완전히 틀어졌어요. It을 진짜 주어처럼 써 버린 문장. <b>(X)</b></span></li>
+              <li><b>⑤ It is good for your health to have meals regularly.</b><br><span class="ko-sm">가주어 It + 진주어 "to have ~" → 방법 B. <b>(O)</b></span></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ③, ⑤
+          <span class="small">③ to부정사구를 그대로 주어로 / ⑤ 가주어 It + 진주어 to부정사</span>
+        </div>
+      </details>
+    </div>
+
+    <h2 class="section-title">PLUS</h2>
+    <div class="section-sub">to부정사</div>
+
+    <!-- ============ Q07 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.07</span>
+      <div class="q-prompt">주어진 문장에 밑줄 친 부분과 쓰임이 같은 것을 고르시오.</div>
+
+      <div class="given-box">
+        <span class="given-label">주어진 문장</span>
+        You need someone <u class="ul">to ask</u> for help.
+      </div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>To do my best is important.</li>
+        <li><span class="num">2</span>We hope <u class="ul">to see</u> you again.</li>
+        <li><span class="num">3</span>I was upset <u class="ul">to miss</u> the last bus.</li>
+        <li><span class="num">4</span>My brother grew up <u class="ul">to be</u> a pilot.</li>
+        <li><span class="num">5</span>Here are some pet-friendly hotels <u class="ul">to book</u>.</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        주어진 문장에서 <span class="q">"to ask"</span> 는 바로 앞 단어 <span class="q">"someone"</span> 과 짝을 이뤄요 — "청할 누군가"처럼요.
+        to부정사가 <b>바로 앞 명사</b>를 꾸미는지, 아니면 주어·목적어 자리에 들어가는지, 또는 "~하기 위해 / ~해서"처럼 동사·감정을 꾸미는지로 용법이 갈려요. 각 보기에서 to부정사가 무엇과 짝을 이루는지 찾아보세요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① to부정사의 세 가지 용법</div>
+            to부정사(to + 동사원형)는 문장에서 세 가지 역할을 해요.
+            <ul class="grp-list">
+              <li><span class="tag">명사적 용법</span> — 주어·목적어·보어 자리에 와서 <b>"~하는 것/~하기"</b></li>
+              <li><span class="tag">형용사적 용법</span> — <b>바로 앞 명사를 꾸며</b> "~할/~하는" (명사 뒤에 붙음)</li>
+              <li><span class="tag">부사적 용법</span> — 동사·형용사를 꾸며 "~하기 위해(목적)", "~해서(원인)", "~해서 결국(결과)"</li>
+            </ul>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">② 주어진 문장</div>
+            <div class="ex">
+              <div class="en">You need someone <b>to ask</b> for help.</div>
+              <div class="ko">너는 도움을 청할 누군가가 필요하다.</div>
+            </div>
+            <span class="quote">"to ask"</span> 가 바로 앞 명사 <span class="quote">someone</span> 을 꾸며요(청할 누군가). → <b>형용사적 용법</b>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">③ 보기 점검</div>
+            <ul class="grp-list">
+              <li><b>① To do my best is important.</b><br><span class="ko-sm">최선을 다하는 것은 중요하다. → "To do"가 주어 = 명사적 <b>(X)</b></span></li>
+              <li><b>② We hope to see you again.</b><br><span class="ko-sm">우리는 너를 다시 보기를 바란다. → "to see"가 hope의 목적어 = 명사적 <b>(X)</b></span></li>
+              <li><b>③ I was upset to miss the last bus.</b><br><span class="ko-sm">나는 막차를 놓쳐서 속상했다. → "to miss"가 감정(upset)의 원인 = 부사적 <b>(X)</b></span></li>
+              <li><b>④ My brother grew up to be a pilot.</b><br><span class="ko-sm">형은 자라서 결국 조종사가 되었다. → "to be"가 결과 = 부사적 <b>(X)</b></span></li>
+              <li><b>⑤ Here are some pet-friendly hotels to book.</b><br><span class="ko-sm">예약할 만한 반려동물 친화 호텔들이 있다. → "to book"이 명사 "hotels" 수식 = 형용사적 <b>(O)</b></span></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ⑤
+          <span class="small">주어진 문장과 ⑤ 모두 바로 앞 명사를 꾸미는 형용사적 용법.</span>
+        </div>
+      </details>
+    </div>
+
+    <!-- ============ Q16 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.16</span>
+      <div class="q-prompt">다음 밑줄 친 부분 중 쓰임이 나머지와 <u>다른</u> 것을 고르시오.</div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>I met someone <u class="ul">to trust</u>.</li>
+        <li><span class="num">2</span>She needs a bag <u class="ul">to put</u> things in.</li>
+        <li><span class="num">3</span>Isn't there anything exciting <u class="ul">to do</u>?</li>
+        <li><span class="num">4</span>My sister has a lot of clothes <u class="ul">to wear</u>.</li>
+        <li><span class="num">5</span>Monica ran fast <u class="ul">to catch</u> the bus.</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        보기마다 밑줄 친 to부정사가 <b>바로 앞 명사</b>를 꾸미는지(someone, bag, anything, clothes …), 아니면 "빨리 뛰었다"처럼 <b>동사를 꾸미며</b> "~하려고"를 나타내는지 비교해 보세요. 네 개와 결이 다른 하나를 찾으면 돼요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 기준 다시 잡기</div>
+            앞 Q07에서 본 세 용법 중, 여기서는 <b>형용사적 용법(명사 수식)</b> 과 <b>부사적 용법(목적: ~하려고)</b> 을 구분하면 돼요.
+          </div>
+          <div class="explain-block">
+            <div class="explain-h">② 보기 점검</div>
+            <ul class="grp-list">
+              <li><b>① I met someone to trust.</b><br><span class="ko-sm">나는 믿을 만한 누군가를 만났다. → "to trust"가 someone 수식 = 형용사적</span></li>
+              <li><b>② She needs a bag to put things in.</b><br><span class="ko-sm">그녀는 물건을 넣을 가방이 필요하다. → "to put ~ in"이 a bag 수식 = 형용사적</span></li>
+              <li><b>③ Isn't there anything exciting to do?</b><br><span class="ko-sm">할 만한 신나는 것이 없니? → "to do"가 anything 수식 = 형용사적</span></li>
+              <li><b>④ My sister has a lot of clothes to wear.</b><br><span class="ko-sm">언니는 입을 옷이 많다. → "to wear"가 clothes 수식 = 형용사적</span></li>
+              <li><b>⑤ Monica ran fast to catch the bus.</b><br><span class="ko-sm">모니카는 버스를 잡으려고 빨리 뛰었다. → "to catch"가 "~하기 위해(목적)" = 부사적</span></li>
+            </ul>
+            ①~④는 모두 명사를 꾸미는 형용사적 용법, ⑤만 목적을 나타내는 부사적 용법이에요.
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ⑤
+          <span class="small">①~④ 형용사적(명사 수식) ↔ ⑤ 부사적(목적, ~하려고)</span>
+        </div>
+      </details>
+    </div>
+
+    <!-- ============ Q27 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.27</span>
+      <div class="q-prompt">다음 중 밑줄 친 to부정사의 용법이 같은 것끼리 묶인 것은?</div>
+
+      <div class="subbox">
+        <div class="subitem"><span class="cir">ⓐ</span>Is the bridge safe <u class="ul">to cross</u>?</div>
+        <div class="subitem"><span class="cir">ⓑ</span>She refused <u class="ul">to accept</u> the job.</div>
+        <div class="subitem"><span class="cir">ⓒ</span>Ally grew up <u class="ul">to become</u> a scientist.</div>
+        <div class="subitem"><span class="cir">ⓓ</span>My dream is <u class="ul">to write</u> a best-selling novel.</div>
+        <div class="subitem"><span class="cir">ⓔ</span>We have to find a way <u class="ul">to solve</u> this problem.</div>
+        <div class="subitem"><span class="cir">ⓕ</span>I should go to the grocery <u class="ul">to buy</u> something to eat.</div>
+      </div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>ⓐ, ⓒ, ⓔ</li>
+        <li><span class="num">2</span>ⓐ, ⓒ, ⓕ</li>
+        <li><span class="num">3</span>ⓑ, ⓒ, ⓓ</li>
+        <li><span class="num">4</span>ⓑ, ⓓ, ⓕ</li>
+        <li><span class="num">5</span>ⓑ, ⓔ, ⓕ</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        ⓐ~ⓕ 각각에서 to부정사가 <b>무엇과 짝을 이루는지</b> 먼저 정리해 보세요 — 동사의 목적어인지, 보어인지, 앞 명사를 꾸미는지, 아니면 "~하기 위해 / ~해서 결국 / ~하기에"처럼 동사·형용사를 꾸미는지요. 같은 종류끼리 묶인 보기를 고르면 돼요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① ⓐ~ⓕ 용법 판단</div>
+            <ul class="grp-list">
+              <li><b>ⓐ Is the bridge safe to cross?</b><br><span class="ko-sm">그 다리는 건너기에 안전하니? → "to cross"가 형용사 "safe"를 꾸밈(~하기에) = <b>부사적</b></span></li>
+              <li><b>ⓑ She refused to accept the job.</b><br><span class="ko-sm">그녀는 그 일자리를 받아들이기를 거부했다. → "to accept"가 refused의 목적어 = <b>명사적</b></span></li>
+              <li><b>ⓒ Ally grew up to become a scientist.</b><br><span class="ko-sm">앨리는 자라서 결국 과학자가 되었다. → "to become"이 결과 = <b>부사적</b></span></li>
+              <li><b>ⓓ My dream is to write a best-selling novel.</b><br><span class="ko-sm">내 꿈은 베스트셀러 소설을 쓰는 것이다. → "to write"가 보어 = <b>명사적</b></span></li>
+              <li><b>ⓔ We have to find a way to solve this problem.</b><br><span class="ko-sm">우리는 이 문제를 풀 방법을 찾아야 한다. → "to solve"가 명사 "a way" 수식 = <b>형용사적</b></span></li>
+              <li><b>ⓕ I should go to the grocery to buy something to eat.</b><br><span class="ko-sm">나는 먹을 것을 사기 위해 마트에 가야 한다. → "to buy"가 "~하기 위해(목적)" = <b>부사적</b></span></li>
+            </ul>
+          </div>
+          <div class="explain-block">
+            <div class="explain-h">② 용법별로 묶기</div>
+            <ul class="grp-list">
+              <li><span class="tag">부사적</span> — ⓐ, ⓒ, ⓕ</li>
+              <li><span class="tag">명사적</span> — ⓑ, ⓓ</li>
+              <li><span class="tag">형용사적</span> — ⓔ</li>
+            </ul>
+            세 개가 같은 용법으로 묶이는 건 <b>ⓐ, ⓒ, ⓕ (모두 부사적)</b> 뿐이에요.
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ②
+          <span class="small">ⓐ, ⓒ, ⓕ — 셋 다 부사적 용법(형용사 수식 / 결과 / 목적)</span>
+        </div>
+      </details>
+    </div>
+
+    <h2 class="section-title">PLUS</h2>
+    <div class="section-sub">동명사</div>
+
+    <!-- ============ Q20 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.20</span>
+      <div class="q-prompt">다음 (A)~(C)에 들어갈 말이 바르게 짝지어진 것은?</div>
+
+      <div class="subbox">
+        <div class="subitem">• He forgot <span class="blank">(A)</span> the water in the bathtub, so it overflowed.</div>
+        <div class="subitem">• I remember <span class="blank">(B)</span> Greece. It was really amazing.</div>
+        <div class="subitem">• We'll try <span class="blank">(C)</span> the work by tomorrow.</div>
+        <div class="note-line">* overflow 넘치다</div>
+      </div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>turning off ··· visiting ··· to finish</li>
+        <li><span class="num">2</span>turning off ··· visiting ··· finishing</li>
+        <li><span class="num">3</span>turning off ··· to visit ··· finishing</li>
+        <li><span class="num">4</span>to turn off ··· to visit ··· to finish</li>
+        <li><span class="num">5</span>to turn off ··· visiting ··· to finish</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        forget, remember, try는 뒤에 -ing가 오느냐 to부정사가 오느냐에 따라 '시간'이나 '의미'가 달라지는 동사예요.
+        각 문장의 상황을 단서로 삼아 보세요 — <span class="q">"물이 넘쳤다"</span>, <span class="q">"정말 멋졌다(과거)"</span>, <span class="q">"내일까지"</span>. 이미 한 일인지, 앞으로 해야 할 일인지, 애써 노력하는 것인지 따져 보면 형태가 보여요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 뜻이 달라지는 동사부터</div>
+            forget · remember · try 는 뒤에 무엇이 오느냐에 따라 의미가 바뀌어요.
+            <ul class="grp-list">
+              <li><span class="tag">forget/remember + V-ing</span> — (이미) ~했던 것을 잊다/기억하다 → 과거에 한 일</li>
+              <li><span class="tag">forget/remember + to V</span> — (앞으로) ~할 것을 잊다/기억하다 → 아직 안 한 일</li>
+              <li><span class="tag">try + V-ing</span> — (시험삼아) ~해 보다</li>
+              <li><span class="tag">try + to V</span> — ~하려고 노력하다</li>
+            </ul>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">② (A) — He forgot ___ the water, so it overflowed.</div>
+            <div class="ex">
+              <div class="en">He forgot <b>to turn off</b> the water in the bathtub, so it overflowed.</div>
+              <div class="ko">그는 욕조의 물을 잠그는 것을 잊어서, 물이 넘쳤다.</div>
+            </div>
+            물이 넘쳤다 = 잠그지 <b>않았다</b> = 해야 할 일을 잊은 거예요. → <span class="quote">"forget to V"</span> → <b>to turn off</b>
+            <div class="ko-sm">("turning off"이면 '잠갔던 것을 잊다'가 되어 물이 안 넘쳐요.)</div>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">③ (B) — I remember ___ Greece. It was amazing.</div>
+            <div class="ex">
+              <div class="en">I remember <b>visiting</b> Greece. It was really amazing.</div>
+              <div class="ko">나는 그리스를 방문했던 것을 기억한다. 정말 멋졌다.</div>
+            </div>
+            "It was amazing(과거)" = 이미 다녀온 일이에요. → <span class="quote">"remember V-ing"</span> → <b>visiting</b> (동명사, remember의 목적어)
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">④ (C) — We'll try ___ the work by tomorrow.</div>
+            <div class="ex">
+              <div class="en">We'll try <b>to finish</b> the work by tomorrow.</div>
+              <div class="ko">우리는 내일까지 그 일을 끝내려고 노력할 것이다.</div>
+            </div>
+            "내일까지(마감)"를 두고 애쓰는 상황이에요. → <span class="quote">"try to V"</span> → <b>to finish</b>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">⑤ 정리</div>
+            (A) to turn off · (B) visiting · (C) to finish 이 모두 맞는 짝이에요.
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ⑤
+          <span class="small">(A) to turn off · (B) visiting · (C) to finish</span>
+        </div>
+      </details>
+    </div>
+
+    <!-- ============ Q33 ============ -->
+    <div class="card">
+      <span class="q-badge">Q.33</span>
+      <div class="q-prompt">다음 중 어법상 바른 문장의 개수는?</div>
+
+      <div class="subbox">
+        <div class="subitem"><span class="cir">ⓐ</span>We avoided driving in heavy rain.</div>
+        <div class="subitem"><span class="cir">ⓑ</span>The singer kept to wave his hands.</div>
+        <div class="subitem"><span class="cir">ⓒ</span>Ann likes to spend time with her family.</div>
+        <div class="subitem"><span class="cir">ⓓ</span>Do you want to go fishing by the lake?</div>
+        <div class="subitem"><span class="cir">ⓔ</span>I'm looking forward to meeting you.</div>
+      </div>
+
+      <ul class="choices">
+        <li><span class="num">1</span>0개</li>
+        <li><span class="num">2</span>1개</li>
+        <li><span class="num">3</span>2개</li>
+        <li><span class="num">4</span>3개</li>
+        <li><span class="num">5</span>4개</li>
+      </ul>
+
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        동사마다 목적어로 받는 형태가 정해져 있어요. avoid, keep처럼 <b>-ing(동명사)만</b> 받는 동사가 있죠.
+        그리고 <span class="q">"look forward to"</span> 의 to는 to부정사가 아니라 <b>전치사</b>라서 뒤에 -ing가 와요. 각 문장에서 동사가 받는 형태가 규칙에 맞는지 하나씩 따져 보고, 맞는 문장이 몇 개인지 세어 보세요.
+      </div>
+
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 알아둘 규칙</div>
+            <ul class="grp-list">
+              <li><span class="tag">동명사만 받는 동사</span> — avoid, keep, enjoy, finish, mind …</li>
+              <li><span class="tag">like</span> — to부정사 / 동명사 둘 다 OK</li>
+              <li><span class="tag">want</span> — to부정사만</li>
+              <li><span class="tag">look forward to</span> — 여기서 to는 <b>전치사</b> → 뒤에 동명사(-ing)</li>
+            </ul>
+          </div>
+
+          <div class="explain-block">
+            <div class="explain-h">② 문장 하나씩 점검</div>
+            <ul class="grp-list">
+              <li><b>ⓐ We avoided driving in heavy rain.</b><br><span class="ko-sm">우리는 폭우 속에서 운전하는 것을 피했다. → avoid + <span class="quote">"driving"</span>(동명사) = 맞음 <b>(O)</b></span></li>
+              <li><b>ⓑ The singer kept to wave his hands.</b><br><span class="ko-sm">그 가수는 계속 손을 흔들었다. → keep은 동명사를 받아요. <span class="quote">"kept waving"</span>이 맞고 "kept to wave"는 틀림 <b>(X)</b></span></li>
+              <li><b>ⓒ Ann likes to spend time with her family.</b><br><span class="ko-sm">앤은 가족과 시간 보내는 것을 좋아한다. → like + to부정사 = 맞음 <b>(O)</b></span></li>
+              <li><b>ⓓ Do you want to go fishing by the lake?</b><br><span class="ko-sm">호숫가에서 낚시하러 갈래? → want + to부정사 + <span class="quote">"go fishing"</span>(go + -ing, 활동) = 맞음 <b>(O)</b></span></li>
+              <li><b>ⓔ I'm looking forward to meeting you.</b><br><span class="ko-sm">너를 만나기를 기대하고 있어. → "look forward to"의 to는 전치사 → <span class="quote">"meeting"</span>(동명사) = 맞음 <b>(O)</b></span></li>
+            </ul>
+            바른 문장은 ⓐ, ⓒ, ⓓ, ⓔ — 모두 <b>4개</b>예요. (틀린 건 ⓑ 하나)
+          </div>
+        </div>
+      </details>
+
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">
+          ⑤ (4개)
+          <span class="small">ⓐ·ⓒ·ⓓ·ⓔ 바름 / ⓑ만 틀림 (kept to wave → kept waving)</span>
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+</body>
+</html>
